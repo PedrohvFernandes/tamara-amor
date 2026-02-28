@@ -2,7 +2,6 @@ const yesButton = document.getElementById('yesButton');
 const noButton = document.getElementById('noButton');
 const messagesContainer = document.getElementById('messagesContainer');
 const imagesMessages = document.getElementById('floatingImages')
-const heartDown = document.getElementsByClassName('heart-down');
 
 let clickCount = 0;
 const maxClicksBeforeMessage = 3;
@@ -36,11 +35,12 @@ noButton.addEventListener('click', () => {
 });
 
 yesButton.addEventListener('click', () => {
+  heartExplosion();
+  startHeartRain();
+  sparkleEffect();
   displayCuteMessage();
   playMusic();
 
-  yesButton.style.display = 'none';
-  noButton.style.display = 'none';
   document.querySelector('.question-container').remove();
 });
 
@@ -70,12 +70,12 @@ function displayCuteMessage() {
   imagesMessages.innerHTML = '';  // Limpa todas as mensagens anteriores
   messagesContainer.innerHTML = '';  // Limpa todas as mensagens anteriores
   messagesContainer.appendChild(cuteMessage);
-  heartDown[0].style.display = 'block';
 }
 
 function playMusic() {
-  const audio = new Audio('./QueBomQueVocêChegou.m4a');
-  audio.play();
+  const audio = document.getElementById('bgMusic');
+  audio.volume = 0.7;
+  audio.play().catch(err => console.log('Erro ao tocar áudio:', err));
 }
 
 // Função para garantir que o botão "Não" não saia da tela
@@ -112,4 +112,55 @@ function moveElementWithinViewport(element) {
   element.style.position = 'absolute';
   element.style.top = `${newTop}px`;
   element.style.left = `${newLeft}px`;
+}
+
+function startHeartRain() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-rain');
+
+    const hearts = ['❤️', '💖'];
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+  }, 120);
+}
+
+function heartExplosion() {
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-explosion');
+
+    const hearts = ['❤️', '💖', '💘'];
+    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = (window.innerWidth / 2 + (Math.random() * 200 - 100)) + 'px';
+    heart.style.top = (window.innerHeight / 2 + (Math.random() * 200 - 100)) + 'px';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000);
+  }
+}
+
+
+function sparkleEffect() {
+  setInterval(() => {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    sparkle.innerText = '✨';
+
+    sparkle.style.left = Math.random() * window.innerWidth + 'px';
+    sparkle.style.top = (window.innerHeight - 100) + 'px';
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 3000);
+  }, 200);
 }

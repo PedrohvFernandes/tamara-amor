@@ -140,6 +140,80 @@ h2 {
   text-align: center;
 }
 
+.heart-rain {
+  position: fixed;
+  top: -50px;
+  font-size: 2rem;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-50px);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.heart-explosion {
+  position: fixed;
+  font-size: 2.5rem;
+  animation: explode 1s ease-out forwards;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.sparkle {
+  position: fixed;
+  font-size: 1.3rem;
+  animation: sparkleFloat 3s linear forwards;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes sparkleFloat {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-150px);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.messages div {
+  animation: fadeZoom 1s ease forwards;
+}
+
 
 /* Responsivo */
 @media (max-width: 480px) {
