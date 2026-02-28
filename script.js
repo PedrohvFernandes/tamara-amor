@@ -42,6 +42,7 @@ yesButton.addEventListener('click', () => {
   playMusic();
 
   document.querySelector('.question-container').remove();
+  document.getElementById('pedido').remove();
 });
 
 function getNewImage() {
